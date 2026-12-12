@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ksarvesh6831-lang.github.io/nayi-disha-learning-hub/sitemap.xml
