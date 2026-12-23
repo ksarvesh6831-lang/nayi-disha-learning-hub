@@ -6,7 +6,7 @@ A lightweight, responsive educational website built with semantic HTML, CSS, and
 
 1. Replace the assumed site URL `https://ksarvesh6831-lang.github.io/nayi-disha-learning-hub/` with your final canonical URL in each page's canonical and Open Graph tags, `robots.txt`, and `sitemap.xml`. The repository name, account, and custom domain may differ.
 2. Update the brand, content, owner details, copyright year, and response-time language if needed. Confirm that the policy pages accurately describe the actual owner, host, and services before launch.
-3. Keep ads disabled during development. The empty `ADSENSE_CLIENT_ID` in `assets/js/ads-config.js` prevents AdSense requests and ad markup from being inserted.
+3. The AdSense script is in the `<head>` of every page. Include it in any new page you add.
 
 ## GitHub repository and Pages
 
@@ -31,15 +31,13 @@ A lightweight, responsive educational website built with semantic HTML, CSS, and
 
 AdSense approval is decided by Google and cannot be guaranteed by a template. Publish useful, original content first; make the site easy to navigate; ensure the privacy policy and contact information are accurate; and apply through the official [Google AdSense](https://adsense.google.com/) account for the live site.
 
-After Google approves the site and provides a publisher ID:
+The site uses publisher ID `ca-pub-3375629646664465`:
 
-1. In `ads.txt`, replace `pub-0000000000000000` with the exact **16-digit publisher ID** from the approved AdSense account. Keep the line in the format `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` unless Google gives you different account-specific instructions.
-2. Verify that `https://YOUR-SITE/ads.txt` returns the updated file as plain text. For a GitHub Pages project site, this should be at the domain root path `/REPOSITORY/ads.txt`; follow the AdSense account's instructions for the site's root.
-3. In `assets/js/ads-config.js`, set `ADSENSE_CLIENT_ID` to your actual ID in the format `ca-pub-XXXXXXXXXXXXXXXX` (the `ca-` prefix is required). The script checks the exact 16-digit format and otherwise does nothing.
-4. In the HTML, replace each empty `data-slot-id` with the numeric ad unit slot ID created in AdSense. Only containers with a valid slot ID get an `<ins class="adsbygoogle">` element after the official script loads.
-5. Deploy and verify the site in AdSense. Ads may take time to appear. Do not click your own ads, place ads over navigation or controls, or suggest that visitors click ads. Add a consent-management solution before serving non-essential cookies or personalized advertising where required by law.
-
-The ad slots are intentionally hidden when no valid publisher ID is configured. Do not publish a placeholder publisher ID as though it were a real account.
+1. The AdSense script is in the `<head>` of every HTML page. It verifies the site and serves Auto ads once Google approves the site and Auto ads are switched on in AdSense.
+2. `ads.txt` must contain the line for the same publisher ID. Verify that `https://YOUR-SITE/ads.txt` returns it as plain text at the root of the domain.
+3. Optional manual ad units: create a display ad unit in AdSense and put its numeric slot ID in an empty `data-slot-id` in the HTML. `assets/js/ads-config.js` fills only containers with a valid slot ID; the others stay hidden.
+4. If the publisher ID changes, update the script tag in every page, `ads.txt`, and `ADSENSE_CLIENT_ID` in `assets/js/ads-config.js`.
+5. Do not click your own ads, place ads over navigation or controls, or suggest that visitors click ads. Set up a consent message (AdSense **Privacy & messaging**) where required by law.
 
 ## Contact form behavior
 
@@ -59,7 +57,7 @@ terms.html                  Terms of use
 disclaimer.html             Educational and external-link disclaimer
 assets/css/site.css         Responsive site styling
 assets/js/site.js           Menu, filters, and contact form
-assets/js/ads-config.js     Disabled-by-default AdSense loader
+assets/js/ads-config.js     Fills manual AdSense ad slots
 assets/favicon.svg          Scalable site icon
 favicon.ico                 Browser fallback icon
 ads.txt                     Publisher relationship declaration
