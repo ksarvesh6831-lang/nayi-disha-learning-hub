@@ -36,7 +36,7 @@ The site uses publisher ID `ca-pub-3375629646664465`:
 1. The AdSense script is in the `<head>` of every HTML page. It verifies the site and serves Auto ads once Google approves the site and Auto ads are switched on in AdSense.
 2. `ads.txt` must contain the line for the same publisher ID. Verify that `https://YOUR-SITE/ads.txt` returns it as plain text at the root of the domain.
 3. Optional manual ad units: create a display ad unit in AdSense and put its numeric slot ID in an empty `data-slot-id` in the HTML. `assets/js/ads-config.js` fills only containers with a valid slot ID; the others stay hidden.
-4. If the publisher ID changes, update the script tag in every page, `ads.txt`, and `ADSENSE_CLIENT_ID` in `assets/js/ads-config.js`.
+4. If the publisher ID changes, update the script tag and the `google-adsense-account` meta tag in every page, `ads.txt`, and `ADSENSE_CLIENT_ID` in `assets/js/ads-config.js`.
 5. Do not click your own ads, place ads over navigation or controls, or suggest that visitors click ads. Set up a consent message (AdSense **Privacy & messaging**) where required by law.
 
 ## Contact form behavior
